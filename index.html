@@ -9,7 +9,7 @@
 
 /* ---------- الهيكل: عمود بعرض موبايل في نص الشاشة ---------- */
 :root {
-  --app-w: 430px;
+  --app-w: 100%;
   --app-bar-h: 56px;
   --tab-h: 62px;
   --primary: #0084ff;
@@ -21,13 +21,13 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { height: 100%; background: #05070d; }
+html { height: 100%; background: var(--bg); }
 
 body {
   height: 100%;
   display: block;
   overflow: hidden;
-  background: #05070d;
+  background: var(--bg);
   font-family: 'Amiri', 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-text-size-adjust: 100%;
   overscroll-behavior: none;
@@ -170,25 +170,6 @@ body {
 .tab:active svg { transform: scale(0.92); }
 
 /* ---------- على الشاشات الكبيرة: نفس العمود جوه إطار موبايل ---------- */
-@media (min-width: 700px) {
-  body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: radial-gradient(circle at 50% 0%, #0e1a33 0%, #05070d 62%);
-  }
-
-  .app {
-    height: min(880px, calc(100dvh - 40px));
-    border-radius: 38px;
-    border: 1px solid #1e2d4a;
-    box-shadow:
-      0 40px 90px rgba(0, 0, 0, 0.65),
-      0 0 0 9px #0a0f18,
-      0 0 0 10px #1a2740;
-  }
-}
 
 </style>
 </head>
