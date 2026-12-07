@@ -225,7 +225,7 @@ body {
         <span>الألعاب</span>
       </a>
       <a class="tab" data-tab="tools" href="#/tools" role="tab">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 1 0 5 5L21 21l-2 .5-9.7-9.7a4 4 0 0 1-5-5L6.5 4.3l2.6 2.6"/><path d="M3.5 20.5 9 15"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
         <span>الأدوات</span>
       </a>
   </nav>
@@ -1933,7 +1933,7 @@ textarea { resize: vertical; min-height: 90px; }
 
 .search-box input {
   width: 100%;
-  padding: 14px 20px 14px 45px;
+  padding: 14px 45px 14px 20px;
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -1951,7 +1951,7 @@ textarea { resize: vertical; min-height: 90px; }
 .search-box::after {
   content: '🔍';
   position: absolute;
-  left: 18px;
+  right: 18px;
   top: 50%;
   transform: translateY(-50%);
   font-size: 1rem;
@@ -2059,8 +2059,8 @@ textarea { resize: vertical; min-height: 90px; }
 
 /* ---------- 4) الكمبيوتر: كروت أكتر وأكبر ---------- */
 @media (min-width: 900px) {
-  .search-box input { font-size: 1.1rem; padding: 18px 24px 18px 56px; }
-  .search-box::after { left: 22px; font-size: 1.2rem; }
+  .search-box input { font-size: 1.1rem; padding: 18px 56px 18px 24px; }
+  .search-box::after { right: 22px; font-size: 1.2rem; }
 
   .cat-btn { font-size: 1rem; padding: 11px 22px; border-radius: 12px; }
   .categories-filter { gap: 12px; margin-bottom: 30px; }
@@ -20068,7 +20068,7 @@ document.addEventListener('click', function (e) {
     var tpl = document.getElementById(ROUTES[route].tpl);
     var html = tpl.innerHTML;
     if (FONTS) html = html.replace('<!--APP_FONTS-->', '<style>\n' + FONTS + '\n</style>');
-    return html;
+    return '<style>html,body{direction:rtl}</style>' + html;
   }
 
   function show(route, keepHash) {
